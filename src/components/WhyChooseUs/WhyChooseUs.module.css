@@ -1,0 +1,107 @@
+.section {
+  --deep: #004438;
+  --gold: #d4a34e;
+  --ink: #153c32;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  box-sizing: border-box;
+  padding: clamp(48px, 5vw, 80px) 0;
+  border-block: 1px solid #dce8df;
+  background: radial-gradient(ellipse at 90% 5%, #e0eee4, transparent 48%), radial-gradient(ellipse at 8% 100%, #f1e5ca, transparent 42%), linear-gradient(115deg, #fafbf7, #edf5ef);
+  color: var(--ink);
+  font-family: inherit;
+}
+.section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: linear-gradient(90deg, #0860540b 1px, transparent 1px), linear-gradient(#0860540b 1px, transparent 1px);
+  background-size: 32px 32px;
+  mask-image: linear-gradient(115deg, transparent 10%, #000 75%);
+}
+.inner {
+  display: grid;
+  grid-template-columns: .95fr 1.05fr;
+  align-items: center;
+  gap: 42px;
+  width: calc(100% - clamp(48px, 8vw, 200px));
+  margin: auto;
+}
+.story {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: 24px 28px 0;
+  border: 1px solid #39846b;
+  border-radius: 22px;
+  background: radial-gradient(ellipse at 50% 95%, #187c61, transparent 65%), linear-gradient(135deg, #002e27, #075447);
+  box-shadow: 0 16px 35px #003d3220, inset 0 1px 0 #ffffff24;
+  color: #fff;
+}
+.story::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: repeating-linear-gradient(135deg, transparent 0 23px, #ffffff08 23px 24px);
+  mask-image: linear-gradient(transparent, #000);
+}
+.eyebrow { display: inline-block; color: #e9c67e; font-size: 11px; font-weight: 700; letter-spacing: 2px; direction: ltr; }
+.story h2 { margin: 10px 0; font-size: clamp(28px, 3.2vw, 44px); line-height: 1.35; font-weight: 800; }
+.story em { color: #e9c67e; font-style: normal; }
+.story p { margin: 0; color: #d5e8df; font-size: 14px; line-height: 1.8; }
+.core { position: relative; overflow: hidden; margin: 0 -28px; }
+.core > svg { display: block; width: 100%; height: 145px; }
+.coreIcon {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: block;
+  width: 85px;
+  height: 85px;
+  transform: translate(-50%, -50%);
+  border-radius: 20px;
+  background: #075447;
+  filter: drop-shadow(0 8px 12px #002e2766);
+}
+.coreIcon svg, .itemIcon svg { display: block; width: 100%; height: 100%; }
+.pulse { stroke-dasharray: 30 500; animation: signal 4s linear 2 forwards; }
+@keyframes signal { from { stroke-dashoffset: 530; } to { stroke-dashoffset: 0; } }
+.list { display: grid; padding: 8px 20px; border-block: 1px solid #ffffffa0; border-radius: 14px; background: #ffffff45; }
+.item {
+  display: grid;
+  grid-template-columns: 42px 42px minmax(0, 1fr);
+  align-items: center;
+  gap: 14px;
+  padding: 17px 0;
+  border-bottom: 1px solid #b7cfc1;
+  transition: background .25s, transform .25s;
+}
+.item:last-child { border-bottom: 0; }
+.number { padding-inline-start: 9px; border-inline-start: 2px solid var(--gold); color: #086054; font-size: 21px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.itemIcon { display: block; width: 42px; height: 42px; padding: 4px; box-sizing: border-box; border: 1px solid #cbe1d2; border-radius: 11px; background: #f5faf4; }
+.item h3 { margin: 0 0 4px; font-size: 19px; line-height: 1.5; }
+.item p { margin: 0; color: #4d665e; font-size: 14px; line-height: 1.7; }
+@media (hover: hover) { .item:hover { transform: translateX(-4px); background: #eaf3ed; } }
+@media (max-width: 760px) {
+  .section { padding: 24px 0; }
+  .inner { width: calc(100% - 28px); grid-template-columns: 1fr; gap: 14px; }
+  .story { padding: 20px 20px 0; }
+  .core { margin: 0 -20px; }
+  .core > svg { height: 100px; }
+  .coreIcon { width: 60px; height: 60px; border-radius: 14px; }
+  .list { padding: 0 10px; }
+  .item { grid-template-columns: 36px 36px minmax(0, 1fr); gap: 10px; padding: 13px 0; }
+  .itemIcon { width: 36px; height: 36px; }
+  .item h3 { font-size: 17px; }
+  .item p { font-size: 13px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pulse { animation: none; }
+  .item { transition: none; }
+  .item:hover { transform: none; }
+}

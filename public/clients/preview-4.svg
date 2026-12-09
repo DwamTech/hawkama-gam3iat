@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="180" height="70" viewBox="0 0 180 70">
+  <title>شعار توضيحي ٤</title>
+  <g transform="translate(14 10)" fill="none" stroke-linecap="round"><path d="M5 40c8-20 17-30 25-30s17 10 25 30" stroke="#0d6755" stroke-width="5"/><path d="M10 41c9-10 18-14 28-12 5 1 9 3 13 7" stroke="#c7a05b" stroke-width="5"/><circle cx="30" cy="9" r="5" fill="#1c8a6c"/></g>
+  <text x="147" y="39" direction="rtl" text-anchor="start" font-family="Cairo,Tahoma,Arial,sans-serif" font-size="16" font-weight="700" fill="#174c3e">مثال ٤</text>
+</svg>
